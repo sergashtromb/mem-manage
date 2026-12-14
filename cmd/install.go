@@ -1,8 +1,8 @@
 package cmd
 
 import (
-	"windisk/internal/install"
-	"windisk/internal/ui"
+	"mm/internal/install"
+	"mm/internal/ui"
 
 	"github.com/spf13/cobra"
 )
@@ -10,8 +10,8 @@ import (
 // installCmd represents the install command.
 var installCmd = &cobra.Command{
 	Use:   "install",
-	Short: "Install windisk to user directory and add to PATH",
-	Long: `Copies the current windisk binary to %LOCALAPPDATA%\Programs\windisk
+	Short: "Install mm to user directory and add to PATH",
+	Long: `Copies the current mm binary to %LOCALAPPDATA%\Programs\mm
 and adds that directory to the user PATH via the Windows Registry (HKCU).
 
 After running this command, open a new terminal for the PATH changes to take effect.`,

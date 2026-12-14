@@ -1,4 +1,4 @@
-# windisk — утилита для анализа дискового пространства Windows
+# mm — утилита для анализа дискового пространства Windows
 
 CLI-утилита для анализа использования дискового пространства и управления приложениями в Windows.
 
@@ -11,20 +11,20 @@ CLI-утилита для анализа использования дисков
 
 ```bash
 # Показать установленные приложения
-windisk apps
+mm apps
 
 # Проанализировать текущую папку
-windisk folders
+mm folders
 
 # Открыть интерактивный файловый менеджер
-windisk explore
+mm explore
 
-# Установить windisk в PATH
-windisk install
+# Установить mm в PATH
+mm install
 ```
 
 ## Сборка
 
 ```bash
-go build -o windisk.exe ./main.go
+go build -o mm.exe ./main.go
 ```

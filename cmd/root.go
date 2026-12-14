@@ -6,14 +6,14 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"windisk/internal/ui"
+	"mm/internal/ui"
 )
 
 // rootCmd represents the base command executed when no arguments are provided.
 var rootCmd = &cobra.Command{
-	Use:   "windisk",
+	Use:   "mm",
 	Short: "Windows disk and application analyzer",
-	Long: `windisk — CLI utility for analyzing disk usage and installed applications on Windows.
+	Long: `mm — CLI utility for analyzing disk usage and installed applications on Windows.
 
 Commands:
   apps      Analyze installed applications (queries Windows Registry)
@@ -21,13 +21,13 @@ Commands:
   explore   Interactive file system explorer with visual bars
 
 Examples:
-  windisk apps                    Show top 50 installed apps
-  windisk apps --all              Include system components
-  windisk apps --min-size 500MB   Only apps larger than 500 MB
-  windisk folders                 Analyze current directory
-  windisk folders C:\\Users       Analyze Users folder
-  windisk explore                 Start interactive explorer
-  windisk explore C:\\Users       Start explorer in Users folder`,
+  mm apps                    Show top 50 installed apps
+  mm apps --all              Include system components
+  mm apps --min-size 500MB   Only apps larger than 500 MB
+  mm folders                 Analyze current directory
+  mm folders C:\\Users       Analyze Users folder
+  mm explore                 Start interactive explorer
+  mm explore C:\\Users       Start explorer in Users folder`,
 	PersistentPreRun: func(cmd *cobra.Command, args []string) {
 		noColor, _ := cmd.Flags().GetBool("no-color")
 		if noColor {

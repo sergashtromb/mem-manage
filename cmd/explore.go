@@ -7,8 +7,8 @@ import (
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/spf13/cobra"
 
-	"windisk/internal/explore"
-	"windisk/internal/ui"
+	"mm/internal/explore"
+	"mm/internal/ui"
 )
 
 // exploreCmd represents the explore command.
@@ -22,8 +22,8 @@ var exploreCmd = &cobra.Command{
   - Navigate into folders and go back
 
 Examples:
-  windisk explore                 Start in current directory
-  windisk explore C:\\Users       Start in Users folder`,
+  mm explore                 Start in current directory
+  mm explore C:\\Users       Start in Users folder`,
 	Args: cobra.MaximumNArgs(1),
 	Run: func(cmd *cobra.Command, args []string) {
 		path := "."

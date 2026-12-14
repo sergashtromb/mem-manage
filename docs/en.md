@@ -1,4 +1,4 @@
-# windisk — full documentation
+# mm — full documentation
 
 CLI utility for analyzing disk space usage and managing applications on Windows.
 
@@ -20,16 +20,16 @@ CLI utility for analyzing disk space usage and managing applications on Windows.
 ### From source
 
 ```bash
-go build -o windisk.exe ./main.go
+go build -o mm.exe ./main.go
 ```
 
 ### Automatic installation
 
 ```bash
-windisk install
+mm install
 ```
 
-Copies the binary to `%LOCALAPPDATA%\Programs\windisk` and adds that directory to the user's PATH via the Windows Registry (`HKCU\Environment`). Changes to PATH take effect after restarting the terminal.
+Copies the binary to `%LOCALAPPDATA%\Programs\mm` and adds that directory to the user's PATH via the Windows Registry (`HKCU\Environment`). Changes to PATH take effect after restarting the terminal.
 
 ---
 
@@ -42,7 +42,7 @@ Scans the Windows Registry and lists installed applications with names, versions
 **Syntax:**
 
 ```
-windisk apps [flags]
+mm apps [flags]
 ```
 
 **Flags:**
@@ -57,19 +57,19 @@ windisk apps [flags]
 
 ```bash
 # Show top 50 installed applications
-windisk apps
+mm apps
 
 # Include system components
-windisk apps --all
+mm apps --all
 
 # Only apps larger than 500 MB
-windisk apps --min-size 500MB
+mm apps --min-size 500MB
 
 # Show top 100 applications
-windisk apps --top 100
+mm apps --top 100
 
 # Combined flags
-windisk apps --all --top 20 --min-size 100MB
+mm apps --all --top 20 --min-size 100MB
 ```
 
 **Size format:**
@@ -85,7 +85,7 @@ Traverses a directory tree, calculates the size and file count of every subfolde
 **Syntax:**
 
 ```
-windisk folders [path] [flags]
+mm folders [path] [flags]
 ```
 
 **Arguments:**
@@ -104,16 +104,16 @@ windisk folders [path] [flags]
 
 ```bash
 # Analyze the current directory
-windisk folders
+mm folders
 
 # Analyze a specific directory
-windisk folders C:\Users
+mm folders C:\Users
 
 # Show only the top 5 folders
-windisk folders --top 5
+mm folders --top 5
 
 # Combined options
-windisk folders C:\ProgramFiles -n 20
+mm folders C:\ProgramFiles -n 20
 ```
 
 **Visualization:**
@@ -140,7 +140,7 @@ Launches an interactive full-screen terminal file explorer with arrow-key naviga
 **Syntax:**
 
 ```
-windisk explore [path]
+mm explore [path]
 ```
 
 **Arguments:**
@@ -153,10 +153,10 @@ windisk explore [path]
 
 ```bash
 # Open the file explorer in the current directory
-windisk explore
+mm explore
 
 # Start from a specific directory
-windisk explore C:\Users
+mm explore C:\Users
 ```
 
 **Controls (inside the explorer):**
@@ -176,12 +176,12 @@ windisk explore C:\Users
 
 ### install
 
-Installs `windisk` into the system by adding it to the user's PATH.
+Installs `mm` into the system by adding it to the user's PATH.
 
 **Syntax:**
 
 ```
-windisk install
+mm install
 ```
 
 **Flags:**
@@ -191,7 +191,7 @@ None.
 **Description:**
 
 The command performs the following actions:
-1. Copies the current binary to `%LOCALAPPDATA%\Programs\windisk`
+1. Copies the current binary to `%LOCALAPPDATA%\Programs\mm`
 2. Adds that directory to the user's PATH variable via the Windows Registry (`HKCU\Environment`)
 
 > **Note:** You must restart the terminal or session for PATH changes to take effect.
@@ -233,9 +233,9 @@ The `EstimatedSize` value in the Windows Registry is stored in KB and is automat
 ## Project Structure
 
 ```
-windisk/
+mm/
 ├── main.go                      # Entry point: calls cmd.Execute()
-├── go.mod                       # Module: windisk, Go 1.26.0
+├── go.mod                       # Module: mm, Go 1.26.0
 ├── go.sum                       # Dependency checksums
 ├── README.md                    # Quick overview and links
 │

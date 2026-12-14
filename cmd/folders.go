@@ -6,8 +6,8 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"windisk/internal/disk"
-	"windisk/internal/ui"
+	"mm/internal/disk"
+	"mm/internal/ui"
 )
 
 // foldersCmd represents the folders command.
@@ -19,9 +19,9 @@ and calculate the size of each subfolder. Displays a sorted table,
 a visual bar chart (top 10), and a pie chart showing distribution.
 
 Examples:
-  windisk folders                 Analyze current directory
-  windisk folders C:\\Users       Analyze Users folder
-  windisk folders --top 5         Show only top 5 folders`,
+  mm folders                 Analyze current directory
+  mm folders C:\\Users       Analyze Users folder
+  mm folders --top 5         Show only top 5 folders`,
 	Args: cobra.MaximumNArgs(1),
 	Run: func(cmd *cobra.Command, args []string) {
 		path := "."

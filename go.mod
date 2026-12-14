@@ -1,4 +1,4 @@
-module windisk
+module mm
 
 go 1.26.0
 

@@ -1,4 +1,4 @@
-# windisk — полная документация
+# mm — полная документация
 
 CLI-утилита для анализа использования дискового пространства и управления приложениями в Windows.
 
@@ -20,16 +20,16 @@ CLI-утилита для анализа использования дисков
 ### Из исходного кода
 
 ```bash
-go build -o windisk.exe ./main.go
+go build -o mm.exe ./main.go
 ```
 
 ### Автоматическая установка
 
 ```bash
-windisk install
+mm install
 ```
 
-Копирует бинарный файл в `%LOCALAPPDATA%\Programs\windisk` и добавляет этот каталог в PATH пользователя через реестр Windows (`HKCU\Environment`). Изменения в PATH вступят в силу после перезапуска терминала.
+Копирует бинарный файл в `%LOCALAPPDATA%\Programs\mm` и добавляет этот каталог в PATH пользователя через реестр Windows (`HKCU\Environment`). Изменения в PATH вступят в силу после перезапуска терминала.
 
 ---
 
@@ -42,7 +42,7 @@ windisk install
 **Синтаксис:**
 
 ```
-windisk apps [флаги]
+mm apps [флаги]
 ```
 
 **Флаги:**
@@ -57,19 +57,19 @@ windisk apps [флаги]
 
 ```bash
 # Показать топ-50 установленных приложений
-windisk apps
+mm apps
 
 # Включить системные компоненты
-windisk apps --all
+mm apps --all
 
 # Только приложения размером более 500 МБ
-windisk apps --min-size 500MB
+mm apps --min-size 500MB
 
 # Показать топ-100 приложений
-windisk apps --top 100
+mm apps --top 100
 
 # Комбинированные флаги
-windisk apps --all --top 20 --min-size 100MB
+mm apps --all --top 20 --min-size 100MB
 ```
 
 **Формат размера:**
@@ -85,7 +85,7 @@ windisk apps --all --top 20 --min-size 100MB
 **Синтаксис:**
 
 ```
-windisk folders [путь] [флаги]
+mm folders [путь] [флаги]
 ```
 
 **Аргументы:**
@@ -104,16 +104,16 @@ windisk folders [путь] [флаги]
 
 ```bash
 # Проанализировать текущую папку
-windisk folders
+mm folders
 
 # Проанализировать конкретную папку
-windisk folders C:\Users
+mm folders C:\Users
 
 # Показать только топ-5 папок
-windisk folders --top 5
+mm folders --top 5
 
 # Комбинированные варианты
-windisk folders C:\ProgramFiles -n 20
+mm folders C:\ProgramFiles -n 20
 ```
 
 **Визуализация:**
@@ -140,7 +140,7 @@ windisk folders C:\ProgramFiles -n 20
 **Синтаксис:**
 
 ```
-windisk explore [путь]
+mm explore [путь]
 ```
 
 **Аргументы:**
@@ -153,10 +153,10 @@ windisk explore [путь]
 
 ```bash
 # Открыть файловый менеджер в текущей папке
-windisk explore
+mm explore
 
 # Начать с конкретной папки
-windisk explore C:\Users
+mm explore C:\Users
 ```
 
 **Управление (внутри файлового менеджера):**
@@ -176,12 +176,12 @@ windisk explore C:\Users
 
 ### install
 
-Устанавливает `windisk` в систему, добавляя его в PATH пользователя.
+Устанавливает `mm` в систему, добавляя его в PATH пользователя.
 
 **Синтаксис:**
 
 ```
-windisk install
+mm install
 ```
 
 **Флаги:**
@@ -191,7 +191,7 @@ windisk install
 **Описание:**
 
 Команда выполняет следующие действия:
-1. Копирует текущий бинарный файл в `%LOCALAPPDATA%\Programs\windisk`
+1. Копирует текущий бинарный файл в `%LOCALAPPDATA%\Programs\mm`
 2. Добавляет этот каталог в переменную PATH пользователя через реестр Windows (`HKCU\Environment`)
 
 > **Примечание:** Для применения изменений PATH необходимо перезапустить терминал или сеанс.
@@ -233,9 +233,9 @@ UI-слой автоматически отключает цветовую сх�
 ## Структура проекта
 
 ```
-windisk/
+mm/
 ├── main.go                      # Точка входа: вызывает cmd.Execute()
-├── go.mod                       # Модуль: windisk, Go 1.26.0
+├── go.mod                       # Модуль: mm, Go 1.26.0
 ├── go.sum                       # Контрольные суммы зависимостей
 ├── README.md                    # Краткое описание и ссылки
 │

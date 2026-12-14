@@ -9,8 +9,8 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"windisk/internal/registry"
-	"windisk/internal/ui"
+	"mm/internal/registry"
+	"mm/internal/ui"
 )
 
 // appsCmd represents the apps command.
@@ -21,10 +21,10 @@ var appsCmd = &cobra.Command{
 showing their names, versions, install locations, and sizes.
 
 Examples:
-  windisk apps                    Show top 50 installed apps
-  windisk apps --all              Include system components
-  windisk apps --min-size 500MB   Only apps larger than 500 MB
-  windisk apps --top 100          Show top 100 apps`,
+  mm apps                    Show top 50 installed apps
+  mm apps --all              Include system components
+  mm apps --min-size 500MB   Only apps larger than 500 MB
+  mm apps --top 100          Show top 100 apps`,
 	Run: func(cmd *cobra.Command, args []string) {
 		showAll, _ := cmd.Flags().GetBool("all")
 		topN, _ := cmd.Flags().GetInt("top")

@@ -1,6 +1,6 @@
 package main
 
-import "windisk/cmd"
+import "mm/cmd"
 
 func main() {
 	cmd.Execute()

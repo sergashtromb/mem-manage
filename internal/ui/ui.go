@@ -14,8 +14,8 @@ import (
 
 	"github.com/pterm/pterm"
 
-	"windisk/internal/disk"
-	"windisk/internal/registry"
+	"mm/internal/disk"
+	"mm/internal/registry"
 )
 
 // globalNoColor is a mutex-protected flag for the --no-color CLI option.
