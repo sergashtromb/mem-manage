@@ -12,8 +12,8 @@ permissions:
   contents: write      # нужно для создания релиза на тег
 
 env:
-  APP_NAME: windisk
-  CMD_PATH: ./cmd/windisk
+  APP_NAME: mem-manage
+  CMD_PATH: .
   GO_VERSION: '1.22'
 
 jobs:
