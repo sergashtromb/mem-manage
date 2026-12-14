@@ -72,7 +72,7 @@ func ReadInstalledAppsWithPaths(showAll bool, paths RegistryPath) ([]InstalledAp
 	seen := make(map[string]struct{}) // dedup by display name
 
 	readKey := func(root registry.Key, subKey string) ([]InstalledApp, error) {
-		k, err := registry.OpenKey(root, subKey, registry.QUERY_VALUE)
+		k, err := registry.OpenKey(root, subKey, registry.READ)
 		if err != nil {
 			// Some paths may not exist (e.g. WOW6432Node on 32-bit OS) — skip silently
 			return nil, nil
@@ -81,7 +81,7 @@ func ReadInstalledAppsWithPaths(showAll bool, paths RegistryPath) ([]InstalledAp
 
 		subkeys, err := k.ReadSubKeyNames(0)
 		if err != nil {
-			return nil, nil
+			return nil, fmt.Errorf("failed to read subkeys: %w", err)
 		}
 
 		var result []InstalledApp
