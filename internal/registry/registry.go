@@ -1,3 +1,5 @@
+//go:build windows
+
 // Package registry provides Windows Registry access utilities for reading
 // installed applications from Uninstall keys.
 //
